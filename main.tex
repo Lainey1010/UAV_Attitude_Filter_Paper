@@ -1,0 +1,844 @@
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ================== 基本宏包 ==================
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{enumitem}
+
+% ================== 页面设置 ==================
+\geometry{
+    left=2.8cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\setstretch{1.5}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=2em
+
+% ================== 超链接设置 ==================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black
+}
+
+% ================== 页眉页脚 ==================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ================== 标题格式 ==================
+\titleformat{\section}
+  {\centering\zihao{3}\bfseries}
+  {\thesection}
+  {1em}
+  {}
+
+\titleformat{\subsection}
+  {\zihao{4}\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+\titleformat{\subsubsection}
+  {\zihao{-4}\bfseries}
+  {\thesubsubsection}
+  {1em}
+  {}
+
+% ================== 图表标题 ==================
+\captionsetup{
+    font=small,
+    labelsep=quad
+}
+
+% ================== 目录格式 ==================
+\renewcommand{\contentsname}{目录}
+
+% ================== 论文信息 ==================
+\newcommand{\thesistitle}{数值积分与互补滤波在无人机姿态估计中的应用}
+\newcommand{\coursename}{高等数学进阶}
+\newcommand{\teachername}{刘志苏}
+\newcommand{\studentname}{王琳艺}
+\newcommand{\studentid}{20241004134}
+\newcommand{\major}{电子信息大类}
+\newcommand{\college}{机械与电子信息学院}
+\newcommand{\submitdate}{2026年5月18日}
+% ================== 章节编号格式设置 ==================
+\renewcommand{\thesection}{\chinese{section}、}
+
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+\begin{document}
+
+% ================== 封面 ==================
+\begin{titlepage}
+    \centering
+    \thispagestyle{empty}
+
+    \vspace*{2.0cm}
+
+    {\zihao{1}\songti 中\quad 国\quad 地\quad 质\quad 大\quad 学\par}
+
+    \vspace{0.8cm}
+
+    {\zihao{1}\songti 本科生课程论文封面\par}
+
+   \vspace{1.8cm}
+
+\begin{center}
+\zihao{4}
+\renewcommand{\arraystretch}{2.0}
+\begin{tabular}{@{}ll@{}}
+    \makebox[3.0cm][s]{题目}： &
+    数值积分与互补滤波在无人机姿态估计中的应用 \\
+
+    \makebox[3.0cm][s]{课程名称}： &
+    高等数学进阶 \\
+
+    \makebox[3.0cm][s]{教师姓名}： &
+    刘志苏 \\
+
+    \makebox[3.0cm][s]{学生姓名}： &
+    王琳艺 \\
+
+    \makebox[3.0cm][s]{学生学号}： &
+    20241004134 \\
+
+    \makebox[3.0cm][s]{学生专业}： &
+    电子信息大类 \\
+
+    \makebox[3.0cm][s]{所在院系}： &
+    机械与电子信息学院 \\
+
+    \makebox[3.0cm][s]{日期}： &
+    2026 年 5 月 18 日 \\
+\end{tabular}
+\end{center}
+
+\vspace*{1.0cm}
+
+\end{titlepage}
+
+% ================== 中文摘要 ==================
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+\begin{center}
+    {\zihao{3}\bfseries \thesistitle}
+\end{center}
+
+\begin{center}
+    \studentname \\
+    （中国地质大学，湖北 武汉，430074）
+\end{center}
+
+\noindent
+\textbf{摘 要：}
+无人机在飞行过程中需要持续获取机体姿态信息，其中横滚角、俯仰角和偏航角的估计精度会直接影响飞行控制系统的稳定性。低成本无人机通常利用惯性测量单元完成姿态感知，惯性测量单元中的陀螺仪能够测量角速度，加速度计则能够测量机体三轴方向上的加速度。由于陀螺仪积分容易产生累积漂移，而加速度计又容易受到振动和运动加速度的影响，单一传感器难以长期提供稳定可靠的姿态角。本文从高等数学中的定积分、数值积分、三角函数和加权平均思想出发，建立无人机姿态估计的数学模型，并重点分析互补滤波在姿态解算中的作用。论文结合传感器误差模型，对陀螺仪积分、加速度计角度估计和互补滤波方法进行比较，并设计 Python 仿真方案用于验证滤波效果。分析结果表明，互补滤波能够在一定程度上兼顾陀螺仪短时间响应快和加速度计长期稳定的特点，对抑制积分漂移和减小测量噪声具有实际意义。
+
+\noindent
+\textbf{关键词：}无人机；姿态估计；数值积分；互补滤波
+
+\newpage
+
+% ================== 英文摘要 ==================
+\begin{center}
+{\zihao{3}\textbf{Application of Numerical Integration and Complementary Filter in UAV Attitude Estimation}}
+
+\vspace{0.5cm}
+Wang Linyi
+
+\vspace{0.3cm}
+(China University of Geosciences, Wuhan Hubei, 430074)
+\end{center}
+
+\noindent
+\textbf{Abstract:}
+During flight, an unmanned aerial vehicle needs to obtain attitude information continuously, and the accuracy of roll, pitch and yaw estimation directly affects the stability of the flight control system. Low-cost UAVs usually rely on inertial measurement units for attitude sensing. A gyroscope measures angular velocity, while an accelerometer measures acceleration along three body axes. However, gyroscope integration may cause cumulative drift, and accelerometer-based attitude estimation is easily affected by vibration and dynamic acceleration. Therefore, it is difficult for a single sensor to provide stable and reliable attitude angles for a long time. Based on definite integration, numerical integration, trigonometric functions and weighted average in advanced mathematics, this paper establishes a mathematical model for UAV attitude estimation and focuses on the role of the complementary filter in attitude calculation. Combined with sensor error models, gyroscope integration, accelerometer estimation and complementary filtering are compared, and a Python simulation scheme is designed to verify the filtering effect. The analysis shows that the complementary filter can combine the fast short-term response of the gyroscope with the long-term stability of the accelerometer, which is meaningful for reducing integration drift and measurement noise.
+
+\noindent
+\textbf{Keywords:} UAV; attitude estimation; numerical integration; complementary filter; Python simulation
+
+\newpage
+
+% ================== 目录 ==================
+\tableofcontents
+\newpage
+
+% ================== 正文 ==================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+
+\section*{引言}
+\addcontentsline{toc}{section}{引言}
+
+近年来，随着飞控硬件、传感器技术和嵌入式控制算法的发展，四旋翼无人机在航拍测绘、农业植保、电力巡检以及物流运输等场景中得到了较为广泛的应用。对于无人机飞行控制系统而言，姿态角是描述机体空间状态的重要变量。若姿态角估计存在较大误差，控制器计算出的电机输出量也会受到影响，进而可能导致飞行姿态不稳定，严重情况下还会引起失控。
+
+无人机姿态通常由横滚角、俯仰角和偏航角描述，工程中常分别记为 roll、pitch 和 yaw。低成本四旋翼无人机一般利用惯性测量单元获取姿态信息。惯性测量单元中的陀螺仪能够测量角速度，加速度计能够测量机体三轴方向上的加速度。从数学角度看，角速度对时间积分可以得到姿态角；当无人机处于静止或低速运动状态时，也可以根据重力加速度在不同轴向上的分量，利用三角函数关系计算横滚角和俯仰角。
+
+然而，单独使用某一种传感器很难获得稳定可靠的姿态估计结果。陀螺仪的短时间响应较快，但零偏和随机噪声会在积分过程中不断累积，导致姿态角出现漂移。加速度计能够在长期上提供重力方向参考，但在机体振动、加速运动或外界扰动较强时，其计算得到的姿态角会出现明显波动。因此，在实际姿态估计中，通常需要将陀螺仪和加速度计的信息进行融合。
+
+基于上述问题，本文围绕数值积分与互补滤波在无人机姿态估计中的应用展开分析。首先介绍无人机姿态估计的基本背景，其次从定积分、数值积分、三角函数和加权平均等高等数学知识出发建立姿态估计模型，随后分析陀螺仪和加速度计的误差来源，并给出互补滤波算法的建模过程。最后，本文利用 Python 对简化姿态估计过程进行仿真，为理解高等数学方法在电子信息类工程问题中的应用提供一个具体实例。
+
+\section{无人机姿态估计背景介绍}
+
+\subsection{无人机飞行姿态的基本概念}
+
+无人机在空间中的姿态通常可以用欧拉角描述。欧拉角虽然不是唯一的姿态表示方法，但在飞行控制和姿态显示中比较直观，因此常用于描述无人机的基本运动状态。本文主要涉及以下三个姿态角：
+
+\begin{equation}
+    \phi = roll
+\end{equation}
+
+\begin{equation}
+    \theta = pitch
+\end{equation}
+
+\begin{equation}
+    \psi = yaw
+\end{equation}
+
+其中，$\phi$ 表示横滚角，$\theta$ 表示俯仰角，$\psi$ 表示偏航角。对于四旋翼无人机而言，横滚角和俯仰角会影响机体向前、向后、向左和向右的运动趋势，而偏航角主要反映机头朝向。为了使论文重点更加集中，本文后续建模主要围绕横滚角和俯仰角展开。
+
+% ================== 需要补充的图片 1 ==================
+% 需要图片：无人机欧拉角示意图，展示 roll、pitch、yaw 三个姿态角的方向。
+% 建议文件名：figures/uav_euler_angles.png
+% 生成方式：可以用简单示意图绘制，也可以用 Python/PowerPoint 画一个四旋翼机体坐标系。
+% 暂时注释，等图片准备好后取消注释。
+%
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/uav_euler_angles.png}
+    \caption{无人机欧拉角示意图}
+    \label{fig:uav_euler_angles}
+\end{figure}
+
+\subsection{IMU 传感器在姿态估计中的作用}
+
+惯性测量单元通常包括陀螺仪和加速度计。陀螺仪用于测量无人机绕机体系三个坐标轴的角速度，其测量值可表示为：
+
+\begin{equation}
+    \bm{\omega}_m =
+    \begin{bmatrix}
+        p_m \\
+        q_m \\
+        r_m
+    \end{bmatrix}
+\end{equation}
+
+其中，$p_m$、$q_m$、$r_m$ 分别表示绕 $x$、$y$、$z$ 轴的角速度测量值。若采样周期足够小，可以利用数值积分方法将角速度转换为姿态角变化量。
+
+加速度计用于测量无人机在三个轴方向上的加速度，其测量值可写为：
+
+\begin{equation}
+    \bm{a}_m =
+    \begin{bmatrix}
+        a_x \\
+        a_y \\
+        a_z
+    \end{bmatrix}
+\end{equation}
+
+当无人机处于静止或低速运动状态时，加速度计测量值主要由重力加速度在机体系三个方向上的分量决定。因此，可以利用加速度计提供的重力方向信息估计横滚角和俯仰角。不过，在无人机快速加速或振动明显时，加速度计测量值中会混入非重力加速度，这也是姿态估计误差的重要来源之一。
+
+% ================== 需要补充的图片 2 ==================
+% 需要图片：IMU 传感器组成与姿态估计关系图。
+% 内容建议：IMU -> 陀螺仪/加速度计 -> 数值积分/三角函数解算 -> 姿态角 roll、pitch。
+% 建议文件名：figures/imu_attitude_structure.png
+% 暂时注释。
+%
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/imu_attitude_structure.png}
+    \caption{IMU 传感器与姿态估计关系图}
+    \label{fig:imu_structure}
+\end{figure}
+
+\subsection{姿态估计中的误差来源}
+
+实际飞行环境下，传感器数据往往并不完全理想。陀螺仪会受到零偏、随机噪声和温度变化等因素影响，加速度计则容易受到机体振动和运动加速度干扰。综合来看，姿态估计中的主要误差可以概括为以下几类：
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 陀螺仪存在零偏，积分后会逐渐形成姿态角漂移；
+    \item 陀螺仪随机噪声会造成角速度测量值短时间波动；
+    \item 加速度计容易受到机体振动影响，导致解算角度不稳定；
+    \item 无人机加速、减速或转弯时，加速度计测得的量不再只是重力加速度；
+    \item 传感器安装误差和采样周期误差也可能影响姿态估计精度。
+\end{enumerate}
+
+这些误差说明，单独依靠某一种传感器并不可靠。陀螺仪适合反映短时间姿态变化，加速度计适合提供长期方向参考。互补滤波正是利用两类传感器的这种差异，将它们的信息进行加权融合。
+
+\subsection{无人机姿态滤波算法的发展与应用}
+
+无人机姿态估计中常见的滤波方法包括均值滤波、一阶低通滤波、互补滤波、Mahony 滤波、Madgwick 滤波以及卡尔曼滤波等。均值滤波和低通滤波结构简单，适合对噪声较大的原始数据进行初步平滑。互补滤波在此基础上进一步利用陀螺仪和加速度计的互补特性，能够在较低计算量下实现较稳定的姿态估计。
+
+相比之下，卡尔曼滤波及其改进方法通常需要建立状态空间模型，并设置过程噪声和测量噪声协方差。此类方法理论基础更完整，在复杂运动条件下具有较好的估计能力，但计算量和参数调整难度也更高。对于低成本嵌入式飞控系统而言，互补滤波因原理清楚、程序实现简单，仍然具有较高的工程应用价值。
+
+\subsection{国内外姿态滤波研究现状}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/filter_development_timeline.png}
+    \caption{无人机姿态滤波算法发展示意图}
+    \label{fig:filter_timeline}
+\end{figure}
+
+在国外研究中，Mahony 等提出的非线性互补滤波方法将姿态估计问题建立在特殊正交群 $SO(3)$ 上，能够在姿态解算过程中对陀螺仪零偏进行修正，适合嵌入式姿态估计系统 \cite{mahony2008}。Madgwick 提出的姿态滤波算法采用四元数描述姿态，并利用梯度下降方法减小传感器观测误差，在低成本 IMU 和 MARG 传感器系统中应用较多 \cite{madgwick2010}。Valenti 等提出的四元数互补滤波方法进一步融合加速度计和磁力计信息，减少了欧拉角表达在三维旋转中的部分局限 \cite{valenti2015}。
+
+近年来，自适应滤波方法也逐渐受到关注。传统互补滤波通常使用固定滤波系数，参数设置虽然方便，但在无人机加速、转弯或受到外界干扰时，固定权重难以同时兼顾响应速度和抗干扰能力。Jiang 等提出的模糊自适应互补滤波方法利用加速度计和磁力计测量值的范数变化判断传感器可靠性，并动态调整滤波参数，从而提高复杂运动状态下的姿态估计稳定性 \cite{jiang2024}。此外，误差状态卡尔曼滤波、自适应无迹卡尔曼滤波等方法也被用于高动态场景下的无人机姿态估计，但这类方法通常涉及矩阵运算、噪声协方差调整和状态空间建模，计算复杂度高于普通互补滤波 \cite{wei2025,liu2022}。
+
+国内关于四旋翼姿态估计的研究也较多。相关研究通常围绕多传感器融合、扩展卡尔曼滤波、无迹卡尔曼滤波和加速度修正模型展开 \cite{wan2014,liu2021,duan2022}。总体来看，复杂滤波算法能够提高姿态估计精度，但互补滤波由于数学原理直观、实现难度较低，更适合在高等数学课程论文中作为具体建模对象进行分析。
+
+\section{高等数学理论基础}
+
+\subsection{定积分与角速度积分}
+
+陀螺仪测得的是角速度，而姿态角可以理解为角速度随时间变化的累积结果。连续时间条件下，姿态角与角速度之间的关系可以写为：
+
+\begin{equation}
+    \theta(t)=\theta(0)+\int_0^t \omega(\tau)d\tau
+\end{equation}
+
+对于横滚角、俯仰角和偏航角，分别有：
+
+\begin{equation}
+    \phi(t)=\phi(0)+\int_0^t p(\tau)d\tau
+\end{equation}
+
+\begin{equation}
+    \theta(t)=\theta(0)+\int_0^t q(\tau)d\tau
+\end{equation}
+
+\begin{equation}
+    \psi(t)=\psi(0)+\int_0^t r(\tau)d\tau
+\end{equation}
+
+式中，$p(\tau)$、$q(\tau)$、$r(\tau)$ 分别为机体系三个轴方向上的角速度。由此可以看出，定积分不仅是高等数学中的基本概念，也可以直接用于描述无人机姿态角的变化过程。
+
+\subsection{数值积分方法}
+
+在实际飞控系统中，传感器数据是按照固定频率离散采样得到的，控制器无法直接处理连续积分。因此，需要将连续积分转化为离散形式。设采样周期为 $\Delta t$，采样时刻为：
+
+\begin{equation}
+    t_k = k\Delta t
+\end{equation}
+
+最基本的数值积分方法是欧拉积分法，其离散形式为：
+
+\begin{equation}
+    \theta_k=\theta_{k-1}+\omega_k\Delta t
+\end{equation}
+
+对应到横滚角和俯仰角，可以写为：
+
+\begin{equation}
+    \phi_{g,k}=\phi_{k-1}+p_{m,k}\Delta t
+\end{equation}
+
+\begin{equation}
+    \theta_{g,k}=\theta_{k-1}+q_{m,k}\Delta t
+\end{equation}
+
+欧拉积分计算简单，适合嵌入式系统快速实现。但在采样周期较大或角速度变化较快时，欧拉积分会产生一定离散误差。为了提高积分精度，也可以使用梯形积分法：
+
+\begin{equation}
+    \theta_k=\theta_{k-1}+\frac{\omega_k+\omega_{k-1}}{2}\Delta t
+\end{equation}
+
+本文以课程论文的建模清晰性为主，后续仿真主要采用欧拉积分法。
+
+\subsection{三角函数在姿态角计算中的应用}
+
+当无人机静止或低速运动时，加速度计测量值主要反映重力方向。根据三轴加速度之间的几何关系，可以得到横滚角：
+
+\begin{equation}
+    \phi_{acc}=\operatorname{atan2}(a_y,a_z)
+\end{equation}
+
+俯仰角为：
+
+\begin{equation}
+    \theta_{acc}=\operatorname{atan2}(-a_x,\sqrt{a_y^2+a_z^2})
+\end{equation}
+
+其中，$\operatorname{atan2}$ 函数能够根据分子和分母的符号判断角度所在象限，因此比普通反正切函数更适合工程计算。需要注意的是，加速度计姿态角公式的成立依赖于一个近似条件，即加速度计测得的主要是重力加速度。当无人机处于剧烈运动状态时，这一条件会被削弱。
+
+\subsection{加权平均与滤波思想}
+
+互补滤波的基本思想可以理解为加权平均。若 $\theta_{gyro,k}$ 表示由陀螺仪积分得到的角度，$\theta_{acc,k}$ 表示由加速度计估计得到的角度，则二者融合后的姿态角可写为：
+
+\begin{equation}
+    \theta_k=\alpha \theta_{gyro,k}+(1-\alpha)\theta_{acc,k}
+\end{equation}
+
+其中，$\alpha$ 为滤波权重系数，满足：
+
+\begin{equation}
+    0<\alpha<1
+\end{equation}
+
+当 $\alpha$ 较大时，滤波结果更依赖陀螺仪积分，姿态响应较快；当 $\alpha$ 较小时，滤波结果更依赖加速度计观测，对长期漂移的修正能力更强。实际应用中，$\alpha$ 的选择需要在动态响应和抗干扰能力之间折中。
+
+\subsection{误差评价指标}
+
+为了评价姿态估计效果，本文采用均方根误差 RMSE 作为主要指标：
+
+\begin{equation}
+    RMSE=\sqrt{\frac{1}{N}\sum_{k=1}^{N}(\theta_{est,k}-\theta_{true,k})^2}
+\end{equation}
+
+其中，$\theta_{est,k}$ 为第 $k$ 个采样点的估计角度，$\theta_{true,k}$ 为对应真实角度，$N$ 为采样点总数。RMSE 越小，说明估计结果整体上越接近真实值。由于 RMSE 对较大误差比较敏感，因此适合用来比较不同滤波方法的姿态估计效果。
+
+\section{无人机传感器数据建模}
+
+\subsection{陀螺仪测量模型}
+
+考虑零偏和随机噪声后，陀螺仪测量模型可以表示为：
+
+\begin{equation}
+    \bm{\omega}_m=\bm{\omega}+\bm{b}_g+\bm{n}_g
+\end{equation}
+
+其中，$\bm{\omega}_m$ 表示陀螺仪测量角速度，$\bm{\omega}$ 表示真实角速度，$\bm{b}_g$ 表示陀螺仪零偏，$\bm{n}_g$ 表示随机噪声。若只分析单轴角速度，上式可写成：
+
+\begin{equation}
+    \omega_m=\omega+b_g+n_g
+\end{equation}
+
+若将随机噪声近似为高斯白噪声，则有：
+
+\begin{equation}
+    n_g \sim N(0,\sigma_g^2)
+\end{equation}
+
+该模型说明，陀螺仪输出值不完全等于真实角速度，而是包含零偏和噪声。对于姿态估计而言，零偏项尤其重要，因为它会在积分过程中不断累积。
+
+\subsection{加速度计测量模型}
+
+加速度计测量模型可以表示为：
+
+\begin{equation}
+    \bm{a}_m=\bm{a}+\bm{b}_a+\bm{n}_a
+\end{equation}
+
+其中，$\bm{a}_m$ 为加速度计测量值，$\bm{a}$ 为真实加速度，$\bm{b}_a$ 为加速度计零偏，$\bm{n}_a$ 为随机噪声。
+
+在静止或低速运动状态下，无人机受到的主要加速度近似为重力加速度，因此可以写成：
+
+\begin{equation}
+    \bm{a}_m \approx \bm{g}+\bm{n}_a
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/acc_attitude_geometry.png}
+    \caption{加速度计姿态角解算几何关系图}
+    \label{fig:acc_geometry}
+\end{figure}
+由图 \ref{fig:acc_geometry} 可以看出，在静止或低速运动状态下，加速度计测得的三轴加速度可以近似看作重力向量在机体系坐标轴上的分量。根据 $a_x$、$a_y$ 和 $a_z$ 之间的几何关系，可以利用反三角函数计算横滚角和俯仰角。这说明加速度计姿态解算本质上是一个由空间向量投影关系转化为三角函数计算的问题。
+其中，$\bm{g}$ 表示重力加速度向量。该近似关系是由加速度计解算横滚角和俯仰角的基础。
+
+\subsection{陀螺仪积分漂移模型}
+
+将陀螺仪测量模型代入角速度积分公式，有：
+
+\begin{equation}
+    \theta_g(t)=\theta(0)+\int_0^t \omega_m(\tau)d\tau
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/gyro_bias_drift_model.png}
+    \caption{陀螺仪零偏引起积分漂移示意图}
+    \label{fig:gyro_bias_drift}
+\end{figure}由图 \ref{fig:gyro_bias_drift} 可以看出，在不存在零偏时，积分误差基本保持在零附近；当陀螺仪存在恒定零偏时，误差会随时间近似线性增大；若同时考虑随机噪声，积分误差会在整体增长趋势上叠加一定波动。这说明陀螺仪零偏经过时间积分后会被不断放大，也是单独使用陀螺仪积分进行姿态估计时产生长期漂移的主要原因。
+进一步代入 $\omega_m=\omega+b_g+n_g$，得到：
+
+\begin{equation}
+    \theta_g(t)=\theta(0)+\int_0^t [\omega(\tau)+b_g+n_g(\tau)]d\tau
+\end{equation}
+
+展开后可得：
+
+\begin{equation}
+    \theta_g(t)=\theta(t)+b_g t+\int_0^t n_g(\tau)d\tau
+\end{equation}
+
+由此可知，如果陀螺仪存在近似恒定的零偏 $b_g$，则积分误差中会出现 $b_g t$ 项，该项会随着时间增加而增大。这也是单独使用陀螺仪积分会出现长期漂移的主要原因。
+
+\subsection{加速度计噪声模型}
+
+加速度计估计角度可以表示为：
+
+\begin{equation}
+    \theta_{acc}(t)=\theta_{true}(t)+n_a(t)
+\end{equation}
+
+其中：
+
+\begin{equation}
+    n_a(t)\sim N(0,\sigma_a^2)
+\end{equation}
+
+与陀螺仪积分不同，加速度计估计角度一般不会出现随时间持续增大的漂移，但短时间波动较明显。也就是说，加速度计在长期方向参考方面有优势，而在短时间动态响应方面存在不足。
+
+
+\section{无人机姿态滤波算法原理}
+
+\subsection{均值滤波算法}
+
+均值滤波是一种较为基础的数字滤波方法，其核心思想是利用一段时间内多个采样点的平均值来代替当前测量值。对于存在随机噪声的传感器数据而言，均值滤波可以在一定程度上削弱瞬时波动，使输出结果更加平滑。设滤波窗口长度为 $M$，则均值滤波的输出可表示为：
+
+\begin{equation}
+    \bar{x}_k=\frac{1}{M}\sum_{i=0}^{M-1}x_{k-i}
+\end{equation}
+
+其中，$x_{k-i}$ 表示当前时刻及其之前的若干个采样值，$\bar{x}_k$ 表示第 $k$ 个采样时刻的滤波结果。均值滤波的优点是公式简单、实现方便，适合对加速度计、电压采样等数据进行初步平滑处理。但是，由于该方法需要使用多个历史采样值，滤波结果会产生一定滞后。因此，在无人机姿态控制这类对实时性要求较高的场景中，均值滤波一般不单独作为姿态估计算法，而更多用于基础数据预处理。
+
+\subsection{一阶低通滤波算法}
+
+一阶低通滤波是一种常见的递推滤波方法，可以保留信号中的低频变化，同时抑制高频噪声。其离散形式可以写为：
+
+\begin{equation}
+    y_k=\beta y_{k-1}+(1-\beta)x_k
+\end{equation}
+
+其中，$x_k$ 为当前输入值，$y_k$ 为当前滤波输出，$y_{k-1}$ 为上一时刻滤波结果，$\beta$ 为滤波系数。该公式表明，当前输出并不是完全由当前测量值决定，而是由上一时刻滤波结果和当前输入共同决定。
+
+当 $\beta$ 取值较大时，滤波输出更加平滑，对噪声的抑制能力较强，但响应速度会变慢；当 $\beta$ 取值较小时，滤波结果能够更快跟随输入变化，但对高频噪声的抑制能力会减弱。对于无人机姿态估计而言，加速度计计算得到的姿态角通常含有较明显的短时间波动，因此一阶低通滤波可以作为理解互补滤波的重要基础。
+
+\subsection{基础互补滤波算法}
+
+基础互补滤波算法利用了陀螺仪和加速度计在频率特性上的互补关系。陀螺仪能够快速反映姿态变化，短时间动态响应较好，但由于零偏和噪声会参与积分计算，长时间使用会产生漂移。加速度计可以根据重力方向估计横滚角和俯仰角，长期上具有一定稳定性，但在机体振动、加速运动或外界扰动较强时，短时间噪声明显。因此，将两类传感器信息进行融合，可以获得比单一传感器更可靠的姿态估计结果。
+
+陀螺仪积分得到的预测角度可表示为：
+
+\begin{equation}
+    \theta_{gyro,k}=\theta_{k-1}+\omega_{m,k}\Delta t
+\end{equation}
+
+其中，$\theta_{k-1}$ 为上一时刻的姿态角，$\omega_{m,k}$ 为当前时刻陀螺仪测得的角速度，$\Delta t$ 为采样周期。互补滤波将陀螺仪积分结果和加速度计角度进行加权融合，其基本形式为：
+
+\begin{equation}
+    \theta_k=\alpha(\theta_{k-1}+\omega_{m,k}\Delta t)+(1-\alpha)\theta_{acc,k}
+\end{equation}
+
+其中，$\theta_k$ 表示当前时刻滤波后的姿态角，$\theta_{acc,k}$ 表示加速度计估计得到的角度，$\alpha$ 为互补滤波系数。
+
+对于横滚角，互补滤波公式可以写为：
+
+\begin{equation}
+    \phi_k=\alpha(\phi_{k-1}+p_{m,k}\Delta t)+(1-\alpha)\phi_{acc,k}
+\end{equation}
+
+其中：
+
+\begin{equation}
+    \phi_{acc,k}=\operatorname{atan2}(a_{y,k},a_{z,k})
+\end{equation}
+
+对于俯仰角，互补滤波公式可以写为：
+
+\begin{equation}
+    \theta_k=\alpha(\theta_{k-1}+q_{m,k}\Delta t)+(1-\alpha)\theta_{acc,k}
+\end{equation}
+
+其中：
+
+\begin{equation}
+    \theta_{acc,k}=\operatorname{atan2}(-a_{x,k},\sqrt{a_{y,k}^2+a_{z,k}^2})
+\end{equation}
+
+从上述公式可以看出，互补滤波并不是简单地舍弃某一种传感器数据，而是根据两类传感器的特点进行权重分配。陀螺仪负责提供短时间姿态变化信息，加速度计负责修正长期漂移。这样处理后，姿态估计结果通常比单独陀螺仪积分或单独加速度计解算更加稳定。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/complementary_filter_flowchart.png}
+    \caption{互补滤波姿态估计算法流程图}
+    \label{fig:cf_flowchart}
+\end{figure}
+
+\subsection{滤波系数与时间常数分析}
+
+互补滤波中的 $\alpha$ 是影响滤波效果的关键参数。它决定了滤波结果更依赖陀螺仪积分，还是更依赖加速度计角度。通常情况下，$\alpha$ 与时间常数 $\tau$ 之间满足如下关系：
+
+\begin{equation}
+    \alpha=\frac{\tau}{\tau+\Delta t}
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/complementary_frequency_response.png}
+    \caption{互补滤波频率互补关系示意图}
+    \label{fig:cf_frequency}
+\end{figure}
+由图 \ref{fig:cf_frequency} 可以看出，加速度计通道更接近低通特性，主要用于提供低频和长期稳定的姿态参考；陀螺仪通道更接近高通特性，主要用于反映短时间内的姿态快速变化。互补滤波正是利用两类传感器在频率特性上的差异，将低频稳定信息与高频动态信息进行组合，从而在一定程度上同时减小陀螺仪积分漂移和加速度计短时间噪声。
+其中，$\Delta t$ 为采样周期，$\tau$ 为滤波时间常数。当 $\alpha$ 较大时，滤波结果更相信陀螺仪积分，姿态响应速度较快，但对长期漂移的修正能力相对减弱；当 $\alpha$ 较小时，滤波结果更相信加速度计估计，长期漂移能够得到更明显的修正，但输出结果更容易受到加速度计噪声影响。
+
+在实际无人机姿态估计中，$\alpha$ 常取 $0.95$ 到 $0.99$ 之间。这个范围不是绝对固定的，而是需要根据采样周期、传感器噪声水平以及无人机运动状态进行调整。对于本文的 Python 仿真，可以通过设置不同的 $\alpha$ 值，比较滤波曲线和 RMSE 误差，从而分析滤波系数对姿态估计结果的影响。
+
+\subsection{Mahony 非线性互补滤波算法简介}
+
+Mahony 非线性互补滤波算法是在基础互补滤波思想上的进一步发展。与直接对欧拉角进行加权融合不同，Mahony 算法通常在旋转矩阵或四元数框架下进行姿态估计，并通过反馈项修正陀螺仪积分误差。Mahony 等提出的非线性互补滤波方法将姿态估计问题建立在特殊正交群 $SO(3)$ 上，使姿态解算具有更严格的几何意义 \cite{mahony2008}。
+
+从工程实现角度看，Mahony 滤波算法的基本思路仍然可以理解为“陀螺仪积分预测 + 加速度计方向修正”。不同的是，该算法会根据当前估计姿态与重力方向观测之间的偏差构造误差项，并利用比例积分反馈对陀螺仪数据进行修正。其典型误差反馈形式可以简单表示为：
+
+\begin{equation}
+    \bm{\omega}_{corr}=\bm{\omega}_m+K_p\bm{e}+K_i\int \bm{e}\,dt
+\end{equation}
+
+其中，$\bm{\omega}_{corr}$ 为修正后的角速度，$\bm{\omega}_m$ 为陀螺仪测量角速度，$\bm{e}$ 为由估计方向和观测方向构造的姿态误差，$K_p$ 和 $K_i$ 分别为比例系数和积分系数。
+
+Mahony 算法的优点是计算量相对较小，同时能够对陀螺仪零偏进行一定补偿。因此，在嵌入式飞控、机器人姿态估计等场景中具有较高应用价值。本文不对该算法进行深入推导，而是将其作为基础互补滤波的高级扩展进行说明。
+
+% 如后续需要补充 Mahony 结构图，可取消下面注释，并准备 figures/mahony_filter_structure.png。
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.85\textwidth]{figures/mahony_filter_structure.png}
+%     \caption{Mahony 非线性互补滤波算法结构示意图}
+%     \label{fig:mahony_structure}
+% \end{figure}
+
+\subsection{Madgwick 梯度下降姿态滤波算法简介}
+
+Madgwick 滤波算法也是低成本 IMU 姿态估计中常见的一类方法。该算法通常采用四元数表示姿态，并利用梯度下降方法减小传感器观测方向与估计方向之间的误差 \cite{madgwick2010}。与传统卡尔曼滤波相比，Madgwick 算法不需要建立复杂的噪声协方差模型，因此实现难度相对较低。
+
+在姿态表示方面，四元数可以写为：
+
+\begin{equation}
+    \bm{q}=
+    \begin{bmatrix}
+        q_0 & q_1 & q_2 & q_3
+    \end{bmatrix}^{T}
+\end{equation}
+
+其中，$q_0$ 为标量部分，$q_1$、$q_2$、$q_3$ 为向量部分。Madgwick 算法通过陀螺仪积分得到姿态预测值，再利用加速度计或磁力计构造目标函数，并采用梯度下降方法对姿态四元数进行修正。其简化更新形式可以表示为：
+
+\begin{equation}
+    \dot{\bm{q}}=\dot{\bm{q}}_{\omega}-\beta \frac{\nabla f}{\|\nabla f\|}
+\end{equation}
+
+其中，$\dot{\bm{q}}_{\omega}$ 表示由陀螺仪角速度计算得到的四元数变化率，$\nabla f$ 表示目标函数的梯度，$\beta$ 为算法增益系数。
+
+Madgwick 算法的特点是收敛速度较快，计算量比卡尔曼滤波小，适合资源有限的嵌入式系统。相比基础互补滤波，它在三维姿态表示和误差修正方式上更完整。不过，由于该算法涉及四元数和梯度下降，数学内容已经超出本文高等数学建模的主要范围，因此本文只作简要介绍。
+
+% 如后续需要补充 Madgwick 流程图，可取消下面注释，并准备 figures/madgwick_filter_flowchart.png。
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.85\textwidth]{figures/madgwick_filter_flowchart.png}
+%     \caption{Madgwick 梯度下降姿态滤波算法流程图}
+%     \label{fig:madgwick_flowchart}
+% \end{figure}
+
+\subsection{互补滤波与 Kalman 滤波算法的简要比较}
+
+Kalman 滤波是一类基于状态空间模型的最优估计算法。它通过预测和更新两个步骤，将系统模型预测结果与传感器观测结果进行融合。对于无人机姿态估计问题，Kalman 滤波可以将姿态角、陀螺仪零偏等变量作为系统状态，并利用加速度计、磁力计等传感器观测值进行修正。
+
+Kalman 滤波的基本预测和更新思想可以概括为：
+
+\begin{equation}
+    \hat{x}_{k}^{-}=A\hat{x}_{k-1}+Bu_k
+\end{equation}
+
+\begin{equation}
+    \hat{x}_{k}=\hat{x}_{k}^{-}+K_k(z_k-H\hat{x}_{k}^{-})
+\end{equation}
+
+其中，$\hat{x}_{k}^{-}$ 为预测状态，$\hat{x}_{k}$ 为更新后的状态估计，$z_k$ 为传感器观测值，$K_k$ 为 Kalman 增益。对于姿态估计这类非线性问题，实际应用中常使用扩展卡尔曼滤波 EKF、误差状态卡尔曼滤波 ESKF 或无迹卡尔曼滤波 UKF 等改进形式 \cite{wei2025,duan2022,liu2022}。
+
+与互补滤波相比，Kalman 滤波在理论上能够更系统地处理噪声统计特性，估计精度通常更高，但其建模和参数整定更复杂，计算量也更大。互补滤波虽然不是精度最高的方法，但公式简单、物理意义明确、容易在 STM32 等嵌入式平台上实现。考虑到本文重点是说明高等数学中积分、三角函数和加权平均思想在无人机姿态估计中的应用，因此基础互补滤波更适合作为主要分析对象。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.76\textwidth]{figures/filter_radar_comparison.png}
+    \caption{不同姿态滤波算法综合性能对比}
+    \label{fig:filter_radar}
+\end{figure}
+由图 \ref{fig:filter_radar} 可以看出，互补滤波在实现简易性、实时性和计算效率方面具有明显优势，适合资源受限的低成本无人机系统；Kalman 滤波在抗噪声能力、漂移抑制能力和估计精度方面表现较好，但计算复杂度较高，实现难度也相对较大；Mahony 滤波和 Madgwick 滤波则在实时性和估计性能之间取得了一定平衡。综合来看，互补滤波虽然在理论精度上不如 Kalman 滤波，但由于结构简单、易于实现，因此更适合作为本文课程论文中的主要研究对象。
+
+\section{Python 仿真与结果分析}
+
+\subsection{仿真模型设计}
+
+为了验证互补滤波在无人机姿态估计中的基本效果，本文采用 Python 构建简化仿真模型。仿真中假设无人机真实姿态角随时间作正弦变化：
+
+\begin{equation}
+    \theta_{true}(t)=A\sin(\Omega t)
+\end{equation}
+
+其真实角速度为：
+
+\begin{equation}
+    \omega_{true}(t)=A\Omega\cos(\Omega t)
+\end{equation}
+
+其中，$A$ 表示姿态角变化幅值，$\Omega$ 表示角频率。随后分别构造陀螺仪零偏、陀螺仪随机噪声和加速度计角度噪声，并利用陀螺仪积分、加速度计估计和互补滤波三种方法计算姿态角。最后，本文采用均方根误差 RMSE 作为评价指标，对不同方法的估计效果进行比较。
+
+\subsection{传感器噪声模拟}
+
+陀螺仪测量值设为：
+
+\begin{equation}
+    \omega_m(t)=\omega_{true}(t)+b_g(t)+n_g(t)
+\end{equation}
+
+其中，$b_g(t)$ 表示陀螺仪零偏或漂移项，$n_g(t)$ 表示陀螺仪随机噪声。加速度计估计角度设为：
+
+\begin{equation}
+    \theta_{acc}(t)=\theta_{true}(t)+n_a(t)
+\end{equation}
+
+其中，$n_a(t)$ 表示加速度计角度噪声。为了更直观地观察传感器噪声对姿态估计的影响，本文将陀螺仪测量角速度、加速度计估计角度以及加速度计噪声分布绘制如图 \ref{fig:sensor_noise} 所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/sensor_noise_simulation.png}
+    \caption{传感器噪声模拟结果}
+    \label{fig:sensor_noise}
+\end{figure}
+
+由图 \ref{fig:sensor_noise} 可以看出，陀螺仪测量角速度整体能够跟随真实角速度变化，但由于零偏和随机噪声的存在，测量曲线存在一定波动；加速度计估计角度虽然围绕真实姿态角变化，但短时间噪声明显；从噪声直方图可以看出，加速度计噪声总体上近似服从中心对称分布。因此，在姿态估计过程中，需要利用滤波方法综合两类传感器信息，以提高姿态估计精度。
+
+\subsection{不同方法姿态估计误差随时间变化}
+
+如果只观察姿态角曲线，容易受到曲线重叠和视觉尺度的影响。为了更加直接地比较不同方法的估计效果，本文进一步计算陀螺仪积分、加速度计估计和互补滤波三种方法相对于真实姿态角的绝对误差。不同方法的误差随时间变化情况如图 \ref{fig:error_time} 所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/error_time_comparison.png}
+    \caption{不同方法姿态估计误差随时间变化}
+    \label{fig:error_time}
+\end{figure}
+
+由图 \ref{fig:error_time} 可以看出，陀螺仪积分误差会受到零偏累积影响，在部分时间段出现较明显增大；加速度计估计误差主要表现为短时间随机波动；互补滤波误差整体较小，说明其能够在一定程度上同时抑制陀螺仪积分漂移和加速度计噪声。与单独依靠某一种传感器相比，互补滤波的误差变化更加平稳。
+
+\subsection{滤波系数与噪声强度影响分析}
+
+互补滤波系数 $\alpha$ 会影响陀螺仪积分结果和加速度计角度在融合过程中的权重。为了分析参数选择对滤波效果的影响，本文进一步改变 $\alpha$ 和加速度计噪声标准差，并计算不同参数组合下的 RMSE。结果如图 \ref{fig:alpha_noise_heatmap} 所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/alpha_noise_heatmap.png}
+    \caption{滤波系数与加速度计噪声强度对 RMSE 的影响}
+    \label{fig:alpha_noise_heatmap}
+\end{figure}
+
+由图 \ref{fig:alpha_noise_heatmap} 可以看出，滤波系数和加速度计噪声强度会共同影响姿态估计误差。当加速度计噪声较小时，适当降低 $\alpha$ 有利于利用加速度计修正陀螺仪漂移；当加速度计噪声较大时，过度依赖加速度计会使估计结果波动增大。因此，互补滤波参数并不是固定不变的，而应结合传感器噪声水平和系统动态响应要求进行选择。
+
+\subsection{不同姿态估计方法误差分布对比}
+
+除 RMSE 外，误差分布也能够反映算法稳定性。本文将三种姿态估计方法的绝对误差绘制成箱线图，如图 \ref{fig:error_boxplot} 所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/error_distribution_boxplot.png}
+    \caption{不同姿态估计方法误差分布对比}
+    \label{fig:error_boxplot}
+\end{figure}
+
+由图 \ref{fig:error_boxplot} 可以看出，互补滤波的误差分布更加集中，中位数和整体波动范围均小于陀螺仪积分和加速度计估计。这说明互补滤波不仅能够降低平均误差，还能够提高姿态估计结果的稳定性。相比之下，陀螺仪积分受零偏累积影响较明显，加速度计估计则更容易受到随机噪声干扰。
+
+\subsection{不同方法的误差对比}
+
+为了定量评价姿态估计效果，本文采用均方根误差 RMSE 作为主要指标。RMSE 数值越小，说明估计结果整体上越接近真实姿态角。根据 Python 仿真结果，可以得到不同方法的误差对比如表 \ref{tab:rmse} 所示。
+
+\begin{table}[H]
+    \centering
+    \caption{不同姿态估计方法的 RMSE 对比}
+    \begin{tabular}{ccc}
+        \toprule
+        方法 & RMSE / degree & 误差特点 \\
+        \midrule
+        陀螺仪积分 & 2.3881 & 长时间漂移明显 \\
+        加速度计估计 & 2.1989 & 短时间噪声明显 \\
+        互补滤波 & 0.2842 & 综合效果较好 \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:rmse}
+\end{table}
+
+由表 \ref{tab:rmse} 可以看出，互补滤波的 RMSE 明显小于陀螺仪积分和加速度计估计。这说明在当前仿真条件下，互补滤波能够较好地综合陀螺仪和加速度计的优点，既减弱陀螺仪积分漂移，又降低加速度计短时间噪声对姿态估计的影响。综合图 \ref{fig:error_time}、图 \ref{fig:alpha_noise_heatmap} 和图 \ref{fig:error_boxplot} 的结果可以认为，互补滤波在低成本无人机姿态估计中具有较好的稳定性和实用价值。
+\section{学习心得与体会}
+
+通过本次课程论文写作，我进一步认识到，高等数学并不是只存在于教材中的公式和定理，它也可以成为分析工程问题的重要工具。在无人机姿态估计问题中，定积分可以描述角速度到角度的累积过程，数值积分可以对应飞控程序中的离散计算，三角函数可以用于加速度计姿态角解算，加权平均思想则可以解释互补滤波的基本原理。
+
+在查阅资料和整理公式的过程中，我也发现，电子信息类专业中的很多问题都需要借助数学模型来表达。比如陀螺仪漂移并不是简单的“数据不准”，而是零偏在积分过程中不断累积的结果；加速度计噪声也不仅仅是曲线抖动，而是传感器测量值受到外部运动和振动影响后的表现。把这些现象转化为数学公式后，问题会变得更加清楚。
+
+此外，Python 仿真能够帮助我直观理解不同传感器和滤波方法的差异。陀螺仪积分短时间响应较好，但长期会漂移；加速度计长期上具有参考意义，但短时间噪声较大；互补滤波则通过权重融合把二者结合起来。这个过程让我感受到，数学建模和程序仿真对于理解专业课程内容确实很有帮助。
+
+\section{总结与展望}
+
+本文围绕数值积分与互补滤波在无人机姿态估计中的应用进行了分析。首先介绍了无人机姿态估计的背景和 IMU 传感器的作用，然后从高等数学角度讨论了定积分、数值积分、三角函数和加权平均思想在姿态估计中的应用。随后，本文建立了陀螺仪和加速度计的测量模型，分析了陀螺仪积分漂移和加速度计噪声的形成原因，并推导了互补滤波算法公式。
+
+从理论分析来看，互补滤波能够利用陀螺仪短时间响应快的特点，同时借助加速度计对长期漂移进行修正。相比单独使用陀螺仪积分或加速度计估计，互补滤波在低成本无人机姿态估计中具有更好的综合效果。对于高等数学课程论文而言，该选题能够较好体现积分思想、数值计算方法和函数关系在实际工程系统中的应用。
+
+后续研究可以从两个方面继续展开。一方面，可以利用真实 MPU9250 或 MPU6050 传感器数据进行实验，将仿真结果与实际采集数据进行对比；另一方面，可以进一步研究 Mahony 滤波、Madgwick 滤波、扩展卡尔曼滤波和自适应无迹卡尔曼滤波等方法，使姿态估计模型更加接近真实飞行环境。
+
+% ================== 参考文献 ==================
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{99}
+
+\bibitem{mahony2008}
+Mahony R, Hamel T, Pflimlin J M.
+Nonlinear complementary filters on the special orthogonal group[J].
+IEEE Transactions on Automatic Control, 2008, 53(5): 1203--1218.
+
+\bibitem{madgwick2010}
+Madgwick S O H.
+An efficient orientation filter for inertial and inertial/magnetic sensor arrays[R].
+University of Bristol, 2010.
+
+\bibitem{valenti2015}
+Valenti R G, Dryanovski I, Xiao J.
+Keeping a good attitude: A quaternion-based orientation filter for IMUs and MARGs[J].
+Sensors, 2015, 15(8): 19302--19330.
+
+\bibitem{jiang2024}
+Jiang P, Liu C, Cong H, Zhang F.
+A fuzzy adaptive complementary filter for attitude estimation based on norm judgment[J].
+Measurement and Control, 2024.
+
+\bibitem{wei2025}
+Wei X, Fan S, Zhang Y, Gao W, Shen F, Ming X, Yang J.
+A robust adaptive error state Kalman filter for MEMS IMU attitude estimation under dynamic acceleration[J].
+Measurement, 2025, 242: 116097.
+
+\bibitem{wan2014}
+万晓凤, 等.
+基于多传感器数据融合的四旋翼飞行器的姿态解算[J].
+科技导报, 2014.
+
+\bibitem{liu2021}
+刘旭航, 等.
+基于加速度修正模型的无人机姿态解算算法[J].
+西北工业大学学报, 2021.
+
+\bibitem{duan2022}
+段敏.
+基于扩展卡尔曼滤波的四旋翼无人机姿态估计方法[J].
+现代信息科技, 2022.
+
+\bibitem{liu2022}
+刘康安, 等.
+基于自适应无迹卡尔曼滤波的四旋翼无人机姿态解算[J].
+电光与控制, 2022.
+
+\end{thebibliography}
+
+\end{document}

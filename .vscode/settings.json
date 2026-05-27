@@ -1,0 +1,13 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/c:\\Users\\Lainey\\Desktop\\UAV_Attitude_Filter_Paper\\main.aux": true,
+        "**/c:\\Users\\Lainey\\Desktop\\UAV_Attitude_Filter_Paper\\main.log": true,
+        "**/c:\\Users\\Lainey\\Desktop\\UAV_Attitude_Filter_Paper\\main.gz": true,
+        "**/c:\\Users\\Lainey\\Desktop\\UAV_Attitude_Filter_Paper\\main.out": true
+    }
+}
